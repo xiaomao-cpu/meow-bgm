@@ -848,8 +848,8 @@
       display: flex;
       align-items: center;
       gap: 0.95rem;
-      width: 30%;
-      min-width: 0;
+      width: 28%;
+      min-width: 180px;
     }
 
     .vinyl-disc {
@@ -907,7 +907,9 @@
       flex-direction: column;
       align-items: center;
       gap: 0.38rem;
-      width: 42%;
+      flex: 1;
+      max-width: 560px;
+      min-width: 0;
     }
     .player-controls {
       display: flex;
@@ -984,13 +986,8 @@
       align-items: center;
       justify-content: flex-end;
       gap: 0.85rem;
-      width: 28%;
-    }
-    .kbd-hints {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      letter-spacing: 0.02em;
-      white-space: nowrap;
+      width: auto;
+      flex-shrink: 0;
     }
     .eq-bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
     .eq-bar {
@@ -1010,7 +1007,6 @@
     /* RESPONSIVE BREAKPOINTS (TABLET / MOBILE)                     */
     /* ============================================================ */
     @media (max-width: 1024px) {
-      .kbd-hints { display: none; }
       .dual-container { grid-template-columns: 1fr; }
     }
 
@@ -1363,10 +1359,9 @@
 
   <!-- View Switcher -->
   <div class="view-switcher">
-    <button class="tab-btn active" data-view="dual" onclick="switchView('dual', this)">游泉、利德爾 小黑屋雙開</button>
+    <button class="tab-btn active" data-view="all" onclick="switchView('all', this)">10 幕全劇完整流程 (79首)</button>
     <button class="tab-btn tab-youquan" data-view="youquan" onclick="switchView('youquan', this)">游泉專用小黑屋 / 高光區 (14首)</button>
     <button class="tab-btn tab-liddell" data-view="liddell" onclick="switchView('liddell', this)">利德爾專用小黑屋 / 高光區 (12首)</button>
-    <button class="tab-btn" data-view="all" onclick="switchView('all', this)">10 幕全劇完整流程 (79首)</button>
   </div>
 
   <div class="controls-row">
@@ -1374,363 +1369,6 @@
     <button class="btn-global-stop" onclick="fadeAndStopCurrent(3000)">
       淡出停止 (3秒)
     </button>
-  </div>
-
-  <!-- View 1: Dual Column (Default) -->
-  <div id="view-dual" class="dual-container" style="display: grid;">
-    <div class="column-panel panel-youquan">
-      <div class="column-header">
-        <span spellcheck="false">游泉 小黑屋與高光音軌 (14首)</span>
-      </div>
-      <div class="single-col-grid">
-        <div class="track-card card-youquan" data-search="《TWISTED》 AViVA 游泉帶鎖鏈登場放逐切紅燈 (00:43高潮) 序幕 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【序幕】</div>
-            <div class="track-title" spellcheck="false">05. 《TWISTED》</div>
-            <div class="track-artist" spellcheck="false">AViVA</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/01_序幕/05_TWISTED_AViVA.mp3', '《TWISTED》', '【序幕 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/01_序幕/05_TWISTED_AViVA.mp3', '《TWISTED》', '【序幕 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《Why Do You Love Me》 Charlotte Lawrence 序幕游泉&amp;畔小黑屋溫柔表白與解銬拉扯 序幕 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【序幕】</div>
-            <div class="track-title" spellcheck="false">06. 《Why Do You Love Me》</div>
-            <div class="track-artist" spellcheck="false">Charlotte Lawrence</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/01_序幕/06_Why_Do_You_Love_Me_Charlotte_Lawrence.mp3', '《Why Do You Love Me》', '【序幕 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/01_序幕/06_Why_Do_You_Love_Me_Charlotte_Lawrence.mp3', '《Why Do You Love Me》', '【序幕 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《Bon Voyage》 Jo Blankenburg 游泉登場卡點/入座大廳 第一幕_醉生夢死 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第一幕_醉生夢死】</div>
-            <div class="track-title" spellcheck="false">04. 《Bon Voyage》</div>
-            <div class="track-artist" spellcheck="false">Jo Blankenburg</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/02_第一幕_醉生夢死/04_Bon_Voyage_Jo_Blankenburg.mp3', '《Bon Voyage》', '【第一幕_醉生夢死 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/02_第一幕_醉生夢死/04_Bon_Voyage_Jo_Blankenburg.mp3', '《Bon Voyage》', '【第一幕_醉生夢死 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《COPYCAT》 Billie Eilish 游泉登場卡點 (00:09黑暗盲行抓手腕) 第一幕_醉生夢死 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第一幕_醉生夢死】</div>
-            <div class="track-title" spellcheck="false">05. 《COPYCAT》</div>
-            <div class="track-artist" spellcheck="false">Billie Eilish</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/02_第一幕_醉生夢死/05_COPYCAT_Billie_Eilish.mp3', '《COPYCAT》', '【第一幕_醉生夢死 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/02_第一幕_醉生夢死/05_COPYCAT_Billie_Eilish.mp3', '《COPYCAT》', '【第一幕_醉生夢死 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《LOST MY MIND IN PARIS》 Faouzia 芙羅拉/游泉大廳環節 第一幕_醉生夢死 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第一幕_醉生夢死】</div>
-            <div class="track-title" spellcheck="false">07. 《LOST MY MIND IN PARIS》</div>
-            <div class="track-artist" spellcheck="false">Faouzia</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/02_第一幕_醉生夢死/07_LOST_MY_MIND_IN_PARIS_Faouzia.mp3', '《LOST MY MIND IN PARIS》', '【第一幕_醉生夢死 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/02_第一幕_醉生夢死/07_LOST_MY_MIND_IN_PARIS_Faouzia.mp3', '《LOST MY MIND IN PARIS》', '【第一幕_醉生夢死 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《Why Do You Love Me》 Charlotte Lawrence 第二幕游泉&amp;畔超大小黑屋 7副手銬獨白 第二幕_紙醉金迷 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第二幕_紙醉金迷】</div>
-            <div class="track-title" spellcheck="false">02. 《Why Do You Love Me》</div>
-            <div class="track-artist" spellcheck="false">Charlotte Lawrence</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/02_Why_Do_You_Love_Me_Charlotte_Lawrence.mp3', '《Why Do You Love Me》', '【第二幕_紙醉金迷 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/02_Why_Do_You_Love_Me_Charlotte_Lawrence.mp3', '《Why Do You Love Me》', '【第二幕_紙醉金迷 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《Viva La Vida》 David Garrett 利德爾舉報游泉聲明 第二幕_紙醉金迷 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第二幕_紙醉金迷】</div>
-            <div class="track-title" spellcheck="false">09. 《Viva La Vida》</div>
-            <div class="track-artist" spellcheck="false">David Garrett</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/09_Viva_La_Vida_David_Garrett.mp3', '《Viva La Vida》', '【第二幕_紙醉金迷 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/09_Viva_La_Vida_David_Garrett.mp3', '《Viva La Vida》', '【第二幕_紙醉金迷 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《Devil May Cry》 Apashe 游泉爆料墮落城假象 (01:15 反轉狂笑) 第四幕_情報共享 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第四幕_情報共享】</div>
-            <div class="track-title" spellcheck="false">02. 《Devil May Cry》</div>
-            <div class="track-artist" spellcheck="false">Apashe</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/05_第四幕_情報共享/02_Devil_May_Cry_Apashe.mp3', '《Devil May Cry》', '【第四幕_情報共享 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/05_第四幕_情報共享/02_Devil_May_Cry_Apashe.mp3', '《Devil May Cry》', '【第四幕_情報共享 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《1to2》 Elaine 第五幕游泉&amp;芙羅拉換乘小黑屋 第五幕_CP換乘與覺醒 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第五幕_CP換乘與覺醒】</div>
-            <div class="track-title" spellcheck="false">02. 《1to2》</div>
-            <div class="track-artist" spellcheck="false">Elaine</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/06_第五幕_CP換乘與覺醒/02_1to2_Elaine.mp3', '《1to2》', '【第五幕_CP換乘與覺醒 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/06_第五幕_CP換乘與覺醒/02_1to2_Elaine.mp3', '《1to2》', '【第五幕_CP換乘與覺醒 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《HEARTBEAT》 Isabel LaRosa 游泉大廳高調換乘坐芙羅拉身邊 第五幕_CP換乘與覺醒 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第五幕_CP換乘與覺醒】</div>
-            <div class="track-title" spellcheck="false">05. 《HEARTBEAT》</div>
-            <div class="track-artist" spellcheck="false">Isabel LaRosa</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/06_第五幕_CP換乘與覺醒/05_HEARTBEAT_Isabel_LaRosa.mp3', '《HEARTBEAT》', '【第五幕_CP換乘與覺醒 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/06_第五幕_CP換乘與覺醒/05_HEARTBEAT_Isabel_LaRosa.mp3', '《HEARTBEAT》', '【第五幕_CP換乘與覺醒 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《Why Do You Love Me》 Charlotte Lawrence 游泉&amp;畔第六幕小黑屋真心告白 第六幕_告白與自裁 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第六幕_告白與自裁】</div>
-            <div class="track-title" spellcheck="false">02. 《Why Do You Love Me》</div>
-            <div class="track-artist" spellcheck="false">Charlotte Lawrence</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/07_第六幕_告白與自裁/02_Why_Do_You_Love_Me_Charlotte_Lawrence.mp3', '《Why Do You Love Me》', '【第六幕_告白與自裁 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/07_第六幕_告白與自裁/02_Why_Do_You_Love_Me_Charlotte_Lawrence.mp3', '《Why Do You Love Me》', '【第六幕_告白與自裁 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《偏執面》 張惠妹_蛋堡 游泉舞台自裁名場面 (00:39阿妹唱完拉小音量，低語「我只想要你愛我」) [已更正對齊網易雲 28754100] 第六幕_告白與自裁 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第六幕_告白與自裁】</div>
-            <div class="track-title" spellcheck="false">08. 《偏執面》（張惠妹 / 蛋堡）</div>
-            <div class="track-artist" spellcheck="false">張惠妹_蛋堡</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/07_第六幕_告白與自裁/08_偏執面_張惠妹_蛋堡.mp3', '《偏執面》', '【第六幕_告白與自裁 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/07_第六幕_告白與自裁/08_偏執面_張惠妹_蛋堡.mp3', '《偏執面》', '【第六幕_告白與自裁 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《分身》 單依純 游泉死後小黑屋閃回故事 (寓言：被困在愛裡的人) 第六幕_告白與自裁 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第六幕_告白與自裁】</div>
-            <div class="track-title" spellcheck="false">09. 《分身》</div>
-            <div class="track-artist" spellcheck="false">單依純</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/07_第六幕_告白與自裁/09_分身_單依純.mp3', '《分身》', '【第六幕_告白與自裁 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/07_第六幕_告白與自裁/09_分身_單依純.mp3', '《分身》', '【第六幕_告白與自裁 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-youquan" data-search="《分身》 單依純 畔&amp;游泉結局大卡幕小黑屋 (展示手機相冊照片 5分鐘) 結局大卡與謝幕 游泉 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--youquan-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【結局大卡與謝幕】</div>
-            <div class="track-title" spellcheck="false">05. 《分身》</div>
-            <div class="track-artist" spellcheck="false">單依純</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/09_結局大卡與謝幕/05_分身_單依純.mp3', '《分身》', '【結局大卡與謝幕 · 游泉】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/09_結局大卡與謝幕/05_分身_單依純.mp3', '《分身》', '【結局大卡與謝幕 · 游泉】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="column-panel panel-liddell">
-      <div class="column-header">
-        <span spellcheck="false">利德爾 小黑屋與高光音軌 (12首)</span>
-      </div>
-      <div class="single-col-grid">
-        <div class="track-card card-liddell" data-search="《Click Clack》(剪輯前8秒版) RAYE 芙羅拉台詞畢，利德爾進場 (已裁切前8秒音軌，即點即播進高潮) 序幕 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【序幕】</div>
-            <div class="track-title" spellcheck="false">04. 《Click Clack》(剪輯前8秒版)</div>
-            <div class="track-artist" spellcheck="false">RAYE</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/01_序幕/04_Click_Clack_RAYE.mp3', '《Click Clack》(剪輯前8秒版)', '【序幕 · 利德爾】', this, 1.0)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/01_序幕/04_Click_Clack_RAYE.mp3', '《Click Clack》(剪輯前8秒版)', '【序幕 · 利德爾】', this, 1.0)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《Cupe Ha（塞壬）》 polnalyubvi 第一幕芙羅拉&amp;利德爾小黑屋暴食臣服 第一幕_醉生夢死 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第一幕_醉生夢死】</div>
-            <div class="track-title" spellcheck="false">03. 《Cupe Ha（塞壬）》</div>
-            <div class="track-artist" spellcheck="false">polnalyubvi</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/02_第一幕_醉生夢死/03_Cupe_Ha（塞壬）_polnalyubvi.mp3', '《Cupe Ha（塞壬）》', '【第一幕_醉生夢死 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/02_第一幕_醉生夢死/03_Cupe_Ha（塞壬）_polnalyubvi.mp3', '《Cupe Ha（塞壬）》', '【第一幕_醉生夢死 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《張凌赫進行曲》 派大星 利德爾發布會登場 (已更正為《Fast Cars &amp; Superstars》SONY Remix 正式版) 第二幕_紙醉金迷 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第二幕_紙醉金迷】</div>
-            <div class="track-title" spellcheck="false">06. 《Fast Cars &amp; Superstars》(張凌赫進行曲)</div>
-            <div class="track-artist" spellcheck="false">派大星</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/06_張凌赫進行曲_派大星.mp3', '《張凌赫進行曲》', '【第二幕_紙醉金迷 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/06_張凌赫進行曲_派大星.mp3', '《張凌赫進行曲》', '【第二幕_紙醉金迷 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《Viva La Vida》 David Garrett 利德爾舉報游泉聲明 第二幕_紙醉金迷 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第二幕_紙醉金迷】</div>
-            <div class="track-title" spellcheck="false">09. 《Viva La Vida》</div>
-            <div class="track-artist" spellcheck="false">David Garrett</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/09_Viva_La_Vida_David_Garrett.mp3', '《Viva La Vida》', '【第二幕_紙醉金迷 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/03_第二幕_紙醉金迷/09_Viva_La_Vida_David_Garrett.mp3', '《Viva La Vida》', '【第二幕_紙醉金迷 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《倦鳥》 胡夏 第三幕芙羅拉&amp;利德爾心建對質小黑屋 第三幕_十字架拷問 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第三幕_十字架拷問】</div>
-            <div class="track-title" spellcheck="false">04. 《倦鳥》</div>
-            <div class="track-artist" spellcheck="false">胡夏</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/04_第三幕_十字架拷問/04_倦鳥_胡夏.mp3', '《倦鳥》', '【第三幕_十字架拷問 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/04_第三幕_十字架拷問/04_倦鳥_胡夏.mp3', '《倦鳥》', '【第三幕_十字架拷問 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《Destroy Myself For You》 Isabel LaRosa 芙羅拉&amp;利德爾爭執小黑屋 第五幕_CP換乘與覺醒 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第五幕_CP換乘與覺醒】</div>
-            <div class="track-title" spellcheck="false">04. 《Destroy Myself For You》</div>
-            <div class="track-artist" spellcheck="false">Isabel LaRosa</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/06_第五幕_CP換乘與覺醒/04_Destroy_Myself_For_You_Isabel_LaRosa.mp3', '《Destroy Myself For You》', '【第五幕_CP換乘與覺醒 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/06_第五幕_CP換乘與覺醒/04_Destroy_Myself_For_You_Isabel_LaRosa.mp3', '《Destroy Myself For You》', '【第五幕_CP換乘與覺醒 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《1to2》 Elaine 利德爾&amp;芙羅拉第六幕小黑屋 第六幕_告白與自裁 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第六幕_告白與自裁】</div>
-            <div class="track-title" spellcheck="false">03. 《1to2》</div>
-            <div class="track-artist" spellcheck="false">Elaine</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/07_第六幕_告白與自裁/03_1to2_Elaine.mp3', '《1to2》', '【第六幕_告白與自裁 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/07_第六幕_告白與自裁/03_1to2_Elaine.mp3', '《1to2》', '【第六幕_告白與自裁 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《門鎖》 莫非定律樂團 第六幕利德爾告別演繹 第六幕_告白與自裁 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【第六幕_告白與自裁】</div>
-            <div class="track-title" spellcheck="false">11. 《門鎖》</div>
-            <div class="track-artist" spellcheck="false">莫非定律樂團</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/07_第六幕_告白與自裁/11_門鎖_莫非定律樂團.mp3', '《門鎖》', '【第六幕_告白與自裁 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/07_第六幕_告白與自裁/11_門鎖_莫非定律樂團.mp3', '《門鎖》', '【第六幕_告白與自裁 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《門鎖》 莫非定律樂團 結局幕利德爾小黑屋獨白 結局幕 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【結局幕】</div>
-            <div class="track-title" spellcheck="false">02. 《門鎖》</div>
-            <div class="track-artist" spellcheck="false">莫非定律樂團</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/08_結局幕/02_門鎖_莫非定律樂團.mp3', '《門鎖》', '【結局幕 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/08_結局幕/02_門鎖_莫非定律樂團.mp3', '《門鎖》', '【結局幕 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《倦鳥》 胡夏 結局幕利德爾死亡演繹音樂 結局幕 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【結局幕】</div>
-            <div class="track-title" spellcheck="false">06. 《倦鳥》</div>
-            <div class="track-artist" spellcheck="false">胡夏</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/08_結局幕/06_倦鳥_胡夏.mp3', '《倦鳥》', '【結局幕 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/08_結局幕/06_倦鳥_胡夏.mp3', '《倦鳥》', '【結局幕 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《不見高樓》 羔羊羔兒 結局大卡幕利德爾反轉音樂前奏 [已更正對齊網易雲 3316564781] 結局大卡與謝幕 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【結局大卡與謝幕】</div>
-            <div class="track-title" spellcheck="false">07. 《不見高樓》（蒸羊羔兒）</div>
-            <div class="track-artist" spellcheck="false">羔羊羔兒</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/09_結局大卡與謝幕/07_不見高樓_蒸羊羔兒.mp3', '《不見高樓》', '【結局大卡與謝幕 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/09_結局大卡與謝幕/07_不見高樓_蒸羊羔兒.mp3', '《不見高樓》', '【結局大卡與謝幕 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-        <div class="track-card card-liddell" data-search="《抓蝴蝶》 艾怡良 利德爾舞台十字架「我不裝了」傲慢大反轉 (掏出紙心 2秒後紅燈) 結局大卡與謝幕 利德爾 利德尔 小黑屋">
-          <div>
-            <div style="font-size: 0.78rem; color: var(--liddell-color); font-weight: bold; margin-bottom: 0.2rem;" spellcheck="false">【結局大卡與謝幕】</div>
-            <div class="track-title" spellcheck="false">08. 《抓蝴蝶》</div>
-            <div class="track-artist" spellcheck="false">艾怡良</div>
-          </div>
-          <div class="track-actions">
-            <button class="btn-play" onclick="playAudio('向生而死BGM/音樂庫/09_結局大卡與謝幕/08_抓蝴蝶_艾怡良.mp3', '《抓蝴蝶》', '【結局大卡與謝幕 · 利德爾】', this)">播放</button>
-            <button class="btn-loop" onclick="playAudioWithLoop('向生而死BGM/音樂庫/09_結局大卡與謝幕/08_抓蝴蝶_艾怡良.mp3', '《抓蝴蝶》', '【結局大卡與謝幕 · 利德爾】', this)">循環</button>
-            <button class="btn-next" onclick="playNext()">下一首</button>
-            <button class="btn-fade" onclick="fadeOutAudio(3, true)">淡出</button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- View 2: Youquan Only -->
@@ -2086,7 +1724,7 @@
   </div>
 
   <!-- View 4: Full All Acts Sequential -->
-  <div id="view-all" class="view-panel" style="display: none;">
+  <div id="view-all" class="view-panel" style="display: block;">
     <div class="act-group" data-act="開場前與暖場">
       <div class="act-title" spellcheck="false">【開場前與暖場】</div>
       <div class="track-grid">
@@ -3625,7 +3263,6 @@
     </div>
 
     <div class="player-right">
-      <span class="kbd-hints">Space 暫停 · → 下曲 · Esc 淡出 · L 循環</span>
       <div class="eq-bars paused" id="master-eq-visualizer">
         <div class="eq-bar"></div>
         <div class="eq-bar"></div>
