@@ -4,6 +4,7 @@
   1. 音軌卡片僅保留「音樂名稱（.track-title）」、「歌手名稱（.track-artist，若有）」與「幕數／角色標籤」，不額外添加劇情介紹或 DM 提示。
   2. 全站不使用 emoji，可用顏文字（如 (=^×^=)）。
   3. 僅保留使用者指定或自行撰寫的標題與副標，不自行新增說明文字。
+  4. 劇本內頁頁首僅保留劇本標題與返回選單，不顯示曲數統計標籤與內頁副標。
 -->
 <html lang="zh-Hant"><head>
   <meta charset="UTF-8">
@@ -400,7 +401,7 @@
     .portal-view header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
+      align-items: center;
       border-bottom: 1px solid var(--border-hairline);
       padding-bottom: 1.25rem;
       margin-bottom: 1.5rem;
@@ -1114,10 +1115,8 @@
   <header>
     <div>
       <h1>《捉鬼》</h1>
-      <p>捉鬼~捉鬼~捉到什麼鬼</p>
     </div>
     <div style="display:flex; align-items:center; gap:1rem; text-align: right;">
-      <div class="count-badge">共 11 首</div>
       <button class="btn-back-home" onclick="openMasterTab('home')">返回選單</button>
     </div>
   </header>
@@ -1351,10 +1350,8 @@
   <header>
     <div>
       <h1>《向生而死》</h1>
-      <p>紅光多的能入黨！發瘋啦嚴厲斥責！</p>
     </div>
     <div style="display:flex; align-items:center; gap:1rem;">
-      <div class="count-badge">共 79 首</div>
       <button class="btn-back-home" onclick="openMasterTab('home')">返回選單</button>
     </div>
   </header>
@@ -3117,10 +3114,8 @@
     <header>
       <div>
         <h1>《宇宙浪漫指南》</h1>
-        <p>宇宙無限，浪漫不止！</p>
       </div>
       <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
-        <div class="count-badge">共 32 首 · 34 卡點</div>
         <button class="btn-back-home" onclick="openMasterTab('home')">返回選單</button>
       </div>
     </header>
