@@ -3389,7 +3389,12 @@
 
   <script>
     let masterPlayer = new Audio();
+    const SWITCH_FADE_OUT_MS = 1500;
+    const SWITCH_FADE_IN_MS = 1200;
     let fadeTimer = null;
+    let masterFadeInTimer = null;
+    let masterFadeFactor = 1;
+    const outgoingFades = new Set();
     let currentTrackIndex = -1;
     let activeCard = null;
     let activeSrc = null;
@@ -3612,10 +3617,115 @@
       updateNextTrackPreview();
     }
 
-    function playAudio(src, title, act, element, startTime = 0, loopMode = false) {
-      if (fadeTimer) clearInterval(fadeTimer);
+    function getTargetVolume() {
+      if (isMuted) return 0;
+      const volEl = document.getElementById('master-volume');
+      const v = volEl ? parseFloat(volEl.value) / 100 : 0.85;
+      return isNaN(v) ? 0.85 : Math.min(1, Math.max(0, v));
+    }
 
-      masterPlayer.pause();
+    function fadeOutDetachedAudio(audioObj, durationMs) {
+      if (!audioObj) return;
+      try { audioObj.loop = false; } catch (e) {}
+      const startVol = typeof audioObj.volume === 'number' ? audioObj.volume : 0;
+      if (startVol <= 0.005 || audioObj.paused) {
+        try {
+          audioObj.pause();
+          audioObj.src = '';
+        } catch (e) {}
+        return;
+      }
+      const entry = { audio: audioObj, timer: null };
+      outgoingFades.add(entry);
+      const stepMs = 40;
+      const totalSteps = Math.max(1, Math.round(durationMs / stepMs));
+      let step = 0;
+      entry.timer = setInterval(() => {
+        step++;
+        const progress = Math.min(1, step / totalSteps);
+        const factor = 1 - progress;
+        try { audioObj.volume = Math.max(0, startVol * factor * factor); } catch (e) {}
+        if (progress >= 1 || audioObj.paused) {
+          clearInterval(entry.timer);
+          outgoingFades.delete(entry);
+          try {
+            audioObj.pause();
+            audioObj.src = '';
+          } catch (e) {}
+        }
+      }, stepMs);
+    }
+
+    function fadeInMasterPlayer(player, durationMs) {
+      if (masterFadeInTimer) {
+        clearInterval(masterFadeInTimer);
+        masterFadeInTimer = null;
+      }
+      masterFadeFactor = 0;
+      player.volume = 0;
+      const stepMs = 40;
+      const totalSteps = Math.max(1, Math.round(durationMs / stepMs));
+      let step = 0;
+      masterFadeInTimer = setInterval(() => {
+        if (player !== masterPlayer || player.paused) {
+          clearInterval(masterFadeInTimer);
+          masterFadeInTimer = null;
+          return;
+        }
+        step++;
+        const progress = Math.min(1, step / totalSteps);
+        masterFadeFactor = 1 - Math.pow(1 - progress, 2);
+        player.volume = Math.min(1, Math.max(0, getTargetVolume() * masterFadeFactor));
+        if (progress >= 1) {
+          clearInterval(masterFadeInTimer);
+          masterFadeInTimer = null;
+          masterFadeFactor = 1;
+          player.volume = getTargetVolume();
+        }
+      }, stepMs);
+    }
+
+    function bindMasterPlayerEvents(player) {
+      if (!player || typeof player.addEventListener !== 'function') return;
+      player.addEventListener('timeupdate', () => {
+        if (player !== masterPlayer) return;
+        if (player.duration && !isNaN(player.duration)) {
+          if (!isSeeking) {
+            document.getElementById('master-time-cur').innerText = formatTime(player.currentTime);
+            document.getElementById('master-seek').value = (player.currentTime / player.duration) * 100;
+          }
+          document.getElementById('master-time-tot').innerText = formatTime(player.duration);
+        }
+      });
+      player.addEventListener('ended', () => {
+        if (player !== masterPlayer) return;
+        if (!isLoop) {
+          playNext();
+        }
+      });
+    }
+
+    bindMasterPlayerEvents(masterPlayer);
+
+    function playAudio(src, title, act, element, startTime = 0, loopMode = false) {
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+      if (masterFadeInTimer) {
+        clearInterval(masterFadeInTimer);
+        masterFadeInTimer = null;
+      }
+
+      if (masterPlayer && masterPlayer.src && !masterPlayer.paused) {
+        fadeOutDetachedAudio(masterPlayer, SWITCH_FADE_OUT_MS);
+      } else if (masterPlayer) {
+        try { masterPlayer.pause(); } catch (e) {}
+      }
+
+      const nextPlayer = new Audio();
+      masterPlayer = nextPlayer;
+      bindMasterPlayerEvents(nextPlayer);
 
       let normalizedSrc = src;
       try {
@@ -3659,13 +3769,26 @@
       document.getElementById('master-track-act').innerText = act;
 
       setLoop(loopMode);
-      masterPlayer.src = normalizedSrc;
-      masterPlayer.volume = parseFloat(document.getElementById('master-volume').value) / 100;
-      masterPlayer.currentTime = startTime;
+      masterFadeFactor = 0;
+      nextPlayer.src = normalizedSrc;
+      nextPlayer.volume = 0;
+      if (startTime > 0) {
+        try { nextPlayer.currentTime = startTime; } catch (e) {}
+        if (typeof nextPlayer.addEventListener === 'function') {
+          nextPlayer.addEventListener('loadedmetadata', () => {
+            if (nextPlayer === masterPlayer && nextPlayer.currentTime < startTime) {
+              try { nextPlayer.currentTime = startTime; } catch (e) {}
+            }
+          }, { once: true });
+        }
+      }
 
-      masterPlayer.play().then(() => {
+      nextPlayer.play().then(() => {
+        if (nextPlayer !== masterPlayer) return;
         updatePlayStateUI(true);
+        fadeInMasterPlayer(nextPlayer, SWITCH_FADE_IN_MS);
       }).catch(err => {
+        if (nextPlayer !== masterPlayer) return;
         console.error('play() failed for', normalizedSrc, err);
         showPlayerError('播放失敗: ' + (err && err.message ? err.message : err) + ' | 檔案: ' + normalizedSrc);
       });
@@ -3760,9 +3883,20 @@
     function togglePlay() {
       if (!masterPlayer.src) return;
       if (masterPlayer.paused) {
+        masterFadeFactor = 1;
+        masterPlayer.volume = getTargetVolume();
         masterPlayer.play();
         updatePlayStateUI(true);
       } else {
+        if (fadeTimer) {
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+        }
+        if (masterFadeInTimer) {
+          clearInterval(masterFadeInTimer);
+          masterFadeInTimer = null;
+        }
+        masterFadeFactor = 1;
         masterPlayer.pause();
         updatePlayStateUI(false);
       }
@@ -3774,41 +3908,57 @@
     }
 
     function toggleMute() {
+      const volSlider = document.getElementById('master-volume');
       if (isMuted) {
-        setVolume(savedVolume * 100);
-        document.getElementById('master-volume').value = savedVolume * 100;
         isMuted = false;
-        if (masterMuteBtn) masterMuteBtn.innerText = '音量';
+        if (volSlider) volSlider.value = savedVolume * 100;
+        setVolume(savedVolume * 100);
       } else {
-        savedVolume = masterPlayer.volume;
+        savedVolume = volSlider ? (parseFloat(volSlider.value) / 100) : 0.85;
+        if (volSlider) volSlider.value = 0;
         setVolume(0);
-        document.getElementById('master-volume').value = 0;
-        isMuted = true;
-        if (masterMuteBtn) masterMuteBtn.innerText = '靜音';
       }
     }
 
     function fadeOutAudio(durationSec, autoPlayNext = false) {
       if (masterPlayer.paused) {
-         if (autoPlayNext) playNext();
-         return;
+        if (autoPlayNext) playNext();
+        return;
       }
-      if (fadeTimer) clearInterval(fadeTimer);
-      let stepTime = 50;
-      let steps = (durationSec * 1000) / stepTime;
-      let volStep = masterPlayer.volume / steps;
+      if (fadeTimer) {
+        clearInterval(fadeTimer);
+        fadeTimer = null;
+      }
+      if (masterFadeInTimer) {
+        clearInterval(masterFadeInTimer);
+        masterFadeInTimer = null;
+      }
+      const targetPlayer = masterPlayer;
+      const startVol = targetPlayer.volume;
+      let stepTime = 40;
+      let steps = Math.max(1, Math.round((durationSec * 1000) / stepTime));
+      let step = 0;
 
       fadeTimer = setInterval(() => {
-        if (masterPlayer.volume > volStep) {
-          masterPlayer.volume -= volStep;
-        } else {
-          masterPlayer.volume = 0;
-          masterPlayer.pause();
+        if (targetPlayer !== masterPlayer) {
           clearInterval(fadeTimer);
+          fadeTimer = null;
+          return;
+        }
+        step++;
+        const progress = Math.min(1, step / steps);
+        const factor = 1 - progress;
+        targetPlayer.volume = Math.max(0, startVol * factor * factor);
+        if (progress >= 1) {
+          targetPlayer.volume = 0;
+          targetPlayer.pause();
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          masterFadeFactor = 1;
           updatePlayStateUI(false);
-          masterPlayer.volume = parseFloat(document.getElementById('master-volume').value) / 100;
+          targetPlayer.volume = getTargetVolume();
           if (autoPlayNext) {
-             playNext();
+            playNext();
           }
         }
       }, stepTime);
@@ -3820,26 +3970,10 @@
 
     function setVolume(v) {
       const vol = parseFloat(v) / 100;
-      masterPlayer.volume = vol;
       isMuted = vol === 0;
       if (masterMuteBtn) masterMuteBtn.innerText = isMuted ? '靜音' : '音量';
+      masterPlayer.volume = Math.min(1, Math.max(0, vol * masterFadeFactor));
     }
-
-    masterPlayer.addEventListener('timeupdate', () => {
-      if (masterPlayer.duration && !isNaN(masterPlayer.duration)) {
-        if (!isSeeking) {
-          document.getElementById('master-time-cur').innerText = formatTime(masterPlayer.currentTime);
-          document.getElementById('master-seek').value = (masterPlayer.currentTime / masterPlayer.duration) * 100;
-        }
-        document.getElementById('master-time-tot').innerText = formatTime(masterPlayer.duration);
-      }
-    });
-
-    masterPlayer.addEventListener('ended', () => {
-      if (!isLoop) {
-        playNext();
-      }
-    });
 
     function filterTracks(val) {
       const activeView = document.querySelector('.portal-view.active');
