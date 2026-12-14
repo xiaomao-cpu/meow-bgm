@@ -23,6 +23,12 @@
       --theme-border: rgba(214, 28, 78, 0.3);
     }
 
+    body.theme-cosmos {
+      --theme-color: #a78bfa;
+      --theme-shadow: rgba(167, 139, 250, 0.45);
+      --theme-border: rgba(167, 139, 250, 0.35);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
@@ -124,9 +130,9 @@
 
     .hub-cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 2rem;
-      max-width: 900px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -163,9 +169,12 @@
     .hub-card.card-zhuogui::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: #00ffc3; }
     .hub-card.card-xiang { border-color: rgba(214, 28, 78, 0.4); }
     .hub-card.card-xiang::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: #d61c4e; }
+    .hub-card.card-cosmos { border-color: rgba(167, 139, 250, 0.45); }
+    .hub-card.card-cosmos::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, #8b5cf6, #a78bfa, #38bdf8); }
 
     .hub-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0, 255, 195, 0.25); }
     .hub-card.card-xiang:hover { box-shadow: 0 12px 40px rgba(214, 28, 78, 0.3); }
+    .hub-card.card-cosmos:hover { box-shadow: 0 12px 40px rgba(167, 139, 250, 0.32); }
 
     .hub-card-title { font-size: 1.8rem; font-weight: 900; color: #fff; margin-bottom: 0.3rem; }
     .hub-card-subtitle { font-size: 0.95rem; color: #ffd700; margin-bottom: 1.2rem; font-weight: 700; }
@@ -181,6 +190,8 @@
     .btn-launch-zhuogui:hover { background: #33ffcf; transform: scale(1.02); }
     .btn-launch-xiang { background: #d61c4e; color: #fff; box-shadow: 0 0 15px rgba(214, 28, 78, 0.5); }
     .btn-launch-xiang:hover { background: #f23b6c; transform: scale(1.02); }
+    .btn-launch-cosmos { background: linear-gradient(135deg, #8b5cf6, #a78bfa); color: #fff; box-shadow: 0 0 15px rgba(167, 139, 250, 0.45); }
+    .btn-launch-cosmos:hover { background: linear-gradient(135deg, #9f7aea, #c4b5fd); transform: scale(1.02); }
 
     /* ============================================================ */
     /* ROCK-SOLID SCOPED STYLES FOR 《捉鬼》 (CYAN GREEN #00ffc3)   */
@@ -412,6 +423,107 @@
       background: rgba(214, 28, 78, 0.3) !important; border-color: #d61c4e !important; color: #fff !important;
     }
 
+    /* ============================================================ */
+    /* ROCK-SOLID SCOPED STYLES FOR 《宇宙浪漫指南》 (COSMIC VIOLET) */
+    /* ============================================================ */
+    #view-hub-cosmos header {
+      display: flex !important; justify-content: space-between !important; align-items: center !important;
+      border-bottom: 2px solid #a78bfa !important; padding-bottom: 1rem !important; margin-bottom: 1.5rem !important;
+      box-shadow: 0 4px 20px rgba(167, 139, 250, 0.2) !important; flex-wrap: wrap !important; gap: 1rem !important;
+    }
+    #view-hub-cosmos header h1 {
+      font-size: 1.8rem !important; color: #c4b5fd !important; font-weight: 900 !important;
+      display: flex !important; align-items: center !important; gap: 0.5rem !important; text-shadow: 0 0 14px rgba(167, 139, 250, 0.5) !important;
+    }
+    #view-hub-cosmos header p { color: #cbd5e1 !important; font-size: 0.92rem !important; margin-top: 0.2rem !important; }
+    #view-hub-cosmos .badge-cosmos {
+      background: rgba(167, 139, 250, 0.18) !important; color: #c4b5fd !important; border: 1px solid #a78bfa !important;
+      padding: 0.25rem 0.6rem !important; border-radius: 20px !important; font-size: 0.75rem !important; font-weight: bold !important;
+    }
+    #view-hub-cosmos .count-badge {
+      background: rgba(251, 191, 36, 0.15) !important; color: #fbbf24 !important; border: 1px solid #fbbf24 !important;
+      padding: 0.4rem 0.9rem !important; border-radius: 20px !important; font-size: 0.85rem !important; font-weight: bold !important;
+    }
+    #view-hub-cosmos .view-switcher {
+      display: flex !important; gap: 0.6rem !important; margin-bottom: 1.4rem !important; flex-wrap: wrap !important;
+    }
+    #view-hub-cosmos .tab-btn {
+      background: rgba(255,255,255,0.06) !important; border: 1px solid rgba(167, 139, 250, 0.3) !important; color: #ede9fe !important;
+      padding: 0.55rem 1rem !important; border-radius: 10px !important; font-size: 0.86rem !important; font-weight: bold !important; cursor: pointer !important; transition: all 0.2s !important;
+    }
+    #view-hub-cosmos .tab-btn:hover { background: rgba(167, 139, 250, 0.18) !important; }
+    #view-hub-cosmos .tab-btn.active {
+      background: #8b5cf6 !important; color: #fff !important; border-color: #a78bfa !important; box-shadow: 0 0 15px rgba(167, 139, 250, 0.5) !important;
+    }
+    #view-hub-cosmos .controls-row {
+      display: flex !important; gap: 1rem !important; margin-bottom: 1.8rem !important; align-items: center !important; flex-wrap: wrap !important;
+    }
+    #view-hub-cosmos .search-box {
+      flex: 1 !important; min-width: 250px !important; padding: 0.75rem 1.2rem !important; border-radius: 10px !important;
+      border: 1px solid rgba(167, 139, 250, 0.35) !important; background: rgba(16, 14, 32, 0.9) !important; color: #fff !important; font-size: 0.95rem !important; outline: none !important;
+    }
+    #view-hub-cosmos .search-box:focus {
+      border-color: #a78bfa !important; box-shadow: 0 0 15px rgba(167, 139, 250, 0.35) !important;
+    }
+    #view-hub-cosmos .btn-global-stop {
+      background: rgba(255, 59, 92, 0.2) !important; border: 1px solid #ff3b5c !important; color: #ff3b5c !important;
+      padding: 0.75rem 1.2rem !important; border-radius: 10px !important; font-weight: bold !important; cursor: pointer !important; font-size: 0.9rem !important; display: flex !important; align-items: center !important; gap: 0.4rem !important;
+    }
+    #view-hub-cosmos .btn-global-stop:hover { background: #ff3b5c !important; color: #fff !important; box-shadow: 0 0 15px rgba(255, 59, 92, 0.4) !important; }
+    #view-hub-cosmos .act-group { margin-bottom: 2.2rem !important; }
+    #view-hub-cosmos .act-title {
+      font-size: 1.2rem !important; font-weight: 800 !important; color: #c4b5fd !important;
+      border-bottom: 2px solid rgba(167, 139, 250, 0.35) !important; padding-bottom: 0.55rem !important; margin-bottom: 1.1rem !important;
+      letter-spacing: 0.4px !important;
+    }
+    #view-hub-cosmos .track-grid {
+      display: grid !important; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)) !important; gap: 1.2rem !important;
+    }
+    #view-hub-cosmos .track-card {
+      background: rgba(18, 16, 36, 0.88) !important; border: 1px solid rgba(167, 139, 250, 0.3) !important;
+      border-radius: 12px !important; padding: 1.2rem !important; backdrop-filter: blur(10px) !important; -webkit-backdrop-filter: blur(10px) !important;
+      display: flex; flex-direction: column !important; justify-content: space-between !important; position: relative !important; overflow: hidden !important;
+      box-shadow: 0 4px 15px rgba(139, 92, 246, 0.1) !important; transition: all 0.25s ease !important;
+    }
+    #view-hub-cosmos .track-card.card-loop { border-left: 4px solid #38bdf8 !important; }
+    #view-hub-cosmos .track-card.card-scene { border-left: 4px solid #a78bfa !important; }
+    #view-hub-cosmos .track-card.card-cat { border-left: 4px solid #f43f5e !important; }
+    #view-hub-cosmos .track-card.card-climax { border-left: 4px solid #fbbf24 !important; }
+    #view-hub-cosmos .track-card:hover {
+      border-color: #a78bfa !important; transform: translateY(-3px) !important; box-shadow: 0 8px 25px rgba(167, 139, 250, 0.3) !important;
+    }
+    #view-hub-cosmos .track-card.playing {
+      border-color: #c4b5fd !important; background: rgba(139, 92, 246, 0.28) !important; box-shadow: 0 0 25px rgba(167, 139, 250, 0.6) !important;
+    }
+    #view-hub-cosmos .track-title {
+      font-size: 1.12rem !important; font-weight: 800 !important; color: #ffffff !important; margin-bottom: 0.2rem !important;
+    }
+    #view-hub-cosmos .track-artist {
+      font-size: 0.85rem !important; opacity: 0.85 !important; color: #fbbf24 !important; margin-bottom: 0.6rem !important; font-weight: 600 !important;
+    }
+    #view-hub-cosmos .track-use {
+      font-size: 0.85rem !important; opacity: 0.94 !important; margin-bottom: 1rem !important; line-height: 1.5 !important;
+      background: rgba(167, 139, 250, 0.1) !important; border-left: 3px solid #a78bfa !important; padding: 0.5rem 0.75rem !important; border-radius: 4px !important; color: #ede9fe !important;
+    }
+    #view-hub-cosmos .track-actions {
+      display: flex !important; gap: 0.5rem !important; align-items: center !important; flex-wrap: wrap !important;
+    }
+    #view-hub-cosmos .btn-play {
+      flex: 1.2 !important; background: linear-gradient(135deg, #8b5cf6, #a78bfa) !important; border: none !important; color: #ffffff !important; padding: 0.55rem 0.9rem !important;
+      border-radius: 8px !important; font-weight: 900 !important; cursor: pointer !important; font-size: 0.88rem !important; transition: all 0.2s ease !important;
+      display: flex !important; align-items: center !important; justify-content: center !important; gap: 0.3rem !important; box-shadow: 0 0 10px rgba(167, 139, 250, 0.4) !important;
+    }
+    #view-hub-cosmos .btn-play:hover {
+      background: linear-gradient(135deg, #9f7aea, #c4b5fd) !important; box-shadow: 0 0 15px rgba(167, 139, 250, 0.6) !important; transform: scale(1.02) !important;
+    }
+    #view-hub-cosmos .btn-loop, #view-hub-cosmos .btn-fade, #view-hub-cosmos .btn-next {
+      background: rgba(255,255,255,0.08) !important; border: 1px solid rgba(167, 139, 250, 0.3) !important; color: #ede9fe !important;
+      padding: 0.55rem 0.75rem !important; border-radius: 8px !important; font-size: 0.82rem !important; cursor: pointer !important; font-weight: bold !important; transition: all 0.2s ease !important; display: flex !important; align-items: center !important; gap: 0.3rem !important;
+    }
+    #view-hub-cosmos .btn-loop:hover, #view-hub-cosmos .btn-fade:hover, #view-hub-cosmos .btn-next:hover {
+      background: rgba(167, 139, 250, 0.28) !important; border-color: #a78bfa !important; color: #fff !important;
+    }
+
     /* SINGLE UNIFIED FIXED MASTER PLAYER BAR */
     #master-player-bar {
       position: fixed !important;
@@ -456,6 +568,7 @@
       transition: all 0.3s ease;
     }
     body.theme-xiang .ctrl-btn.play-main { color: #fff !important; }
+    body.theme-cosmos .ctrl-btn.play-main { color: #080c10 !important; }
     .ctrl-btn.play-main:hover { transform: scale(1.06); }
 
     .progress-row { display: flex; align-items: center; gap: 0.75rem; width: 100%; }
@@ -539,6 +652,17 @@
           </div>
         <button class="btn-launch btn-launch-xiang" onclick="openMasterTab('xiang')">
           ▶ 開啟《向生而死》音樂控台
+        </button>
+      </div>
+
+      <!-- Card 3: 宇宙浪漫指南 -->
+      <div class="hub-card card-cosmos">
+        <div>
+          <div class="hub-card-title">🌌 《宇宙浪漫指南》</div>
+          <div class="hub-card-subtitle">宇宙無限，浪漫不止！</div>
+        </div>
+        <button class="btn-launch btn-launch-cosmos" onclick="openMasterTab('cosmos')">
+          ▶ 開啟《宇宙浪漫指南》音樂控台
         </button>
       </div>
     </div>
@@ -2720,6 +2844,523 @@
 
   
 
+  <!-- TAB 4: 《宇宙浪漫指南》 View (Cosmic Violet Theme) -->
+  <div id="view-hub-cosmos" class="portal-view" style="padding: 1.5rem 2rem 7rem 2rem;">
+    <header>
+      <div>
+        <h1>🌌 《宇宙浪漫指南》 <span class="badge-cosmos">BGM Soundboard</span></h1>
+        <p>單DM多身份（小指南／白貓／黑貓）· 依主持人手冊完整順序排列</p>
+      </div>
+      <div style="display:flex; align-items:center; gap:1rem; flex-wrap:wrap;">
+        <div class="count-badge">共 32 首配樂 · 34 個卡點</div>
+        <button onclick="openMasterTab('home')" style="background: rgba(167,139,250,0.12); border: 1.5px solid #a78bfa; color: #c4b5fd; padding: 0.4rem 1.1rem; border-radius: 20px; font-size: 0.85rem; font-weight: 800; cursor: pointer; transition: all 0.2s;">🏠 回到選單</button>
+      </div>
+    </header>
+
+    <!-- Act Filter Switcher -->
+    <div class="view-switcher">
+      <button class="tab-btn active" data-act="all" onclick="filterCosmosAct('all', this)">📋 全劇完整順序 (34)</button>
+      <button class="tab-btn" data-act="act-0" onclick="filterCosmosAct('act-0', this)">🌌 暖場 / 序章 (4)</button>
+      <button class="tab-btn" data-act="act-1" onclick="filterCosmosAct('act-1', this)">🚀 第一幕 宇宙大廳 (4)</button>
+      <button class="tab-btn" data-act="act-2" onclick="filterCosmosAct('act-2', this)">🎨 第二幕 色彩宇宙 (2)</button>
+      <button class="tab-btn" data-act="act-3" onclick="filterCosmosAct('act-3', this)">💫 第三幕 記憶碎片 (4)</button>
+      <button class="tab-btn" data-act="act-4" onclick="filterCosmosAct('act-4', this)">🦊 第四幕 妖怪宇宙 (3)</button>
+      <button class="tab-btn" data-act="act-5" onclick="filterCosmosAct('act-5', this)">🖤 第五幕 至暗時刻 (5)</button>
+      <button class="tab-btn" data-act="act-6" onclick="filterCosmosAct('act-6', this)">⏳ 第六幕 時光之書 (7)</button>
+      <button class="tab-btn" data-act="act-7" onclick="filterCosmosAct('act-7', this)">🌟 第七幕 告別尾聲 (5)</button>
+    </div>
+
+    <div class="controls-row">
+      <input type="text" class="search-box" id="search-input" placeholder="🔍 搜尋歌名、歌手、幕數、小指南／白貓／黑貓、CP 或卡點..." oninput="filterTracks(this.value)">
+      <button class="btn-global-stop" onclick="fadeAndStopCurrent(3000)">
+        <span>⏹️</span> 柔和淡出停止 (3秒)
+      </button>
+    </div>
+
+    <div class="act-group" data-act="act-0">
+      <div class="act-title" spellcheck="false">🌌 【開場前暖場與序章 · 23世紀必備手冊】</div>
+      <div class="track-grid">
+        <div class="track-card card-loop" data-search="01 給你一瓶魔法藥水 给你一瓶魔法药水 告五人 暖場 開場 序章 循環">
+          <div>
+            <div class="track-title" spellcheck="false">01. 《給你一瓶魔法藥水》</div>
+            <div class="track-artist" spellcheck="false">告五人</div>
+            <div class="track-use" spellcheck="false">📌 開場前暖場 BGM（循環播放，無身份 DM 交代開場須知前維持）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/01_給你一瓶魔法藥水_告五人.mp3', '《給你一瓶魔法藥水》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/01_給你一瓶魔法藥水_告五人.mp3', '《給你一瓶魔法藥水》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-loop" data-search="02 紅 红 告五人 序章 23世紀必備手冊 循環 小指南 解救小指南">
+          <div>
+            <div class="track-title" spellcheck="false">02. 《紅》</div>
+            <div class="track-artist" spellcheck="false">告五人</div>
+            <div class="track-use" spellcheck="false">📌 無身份 DM 退場、發《23世紀必備手冊》循環播放 → 人機小指南登場前暫停 BGM</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/02_紅_告五人.mp3', '《紅》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/02_紅_告五人.mp3', '《紅》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="03 雲朵物語 云朵物语 於行 于行 仁辰 序章 小指南 萌萌小貓 觸摸貓耳 喚醒">
+          <div>
+            <div class="track-title" spellcheck="false">03. 《雲朵物語》</div>
+            <div class="track-artist" spellcheck="false">於行 / 仁辰</div>
+            <div class="track-use" spellcheck="false">📌 玩家摸貓耳喚醒小指南性格（萌萌小貓）後切入，發角色禮物互動</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/03_雲朵物語_於行_仁辰.mp3', '《雲朵物語》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/03_雲朵物語_於行_仁辰.mp3', '《雲朵物語》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-loop" data-search="04 Sensitive Kind J.J. Cale 第一幕 宇宙大廳 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">04. 《Sensitive Kind》</div>
+            <div class="track-artist" spellcheck="false">J.J. Cale</div>
+            <div class="track-use" spellcheck="false">📌 發人物劇本，讀「第一幕：宇宙大廳」期間循環播放</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/04_Sensitive_Kind_JJ_Cale.mp3', '《Sensitive Kind》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/04_Sensitive_Kind_JJ_Cale.mp3', '《Sensitive Kind》', '【開場前暖場與序章 · 23世紀必備手冊】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-1">
+      <div class="act-title" spellcheck="false">🚀 【第一幕 · 宇宙大廳】</div>
+      <div class="track-grid">
+        <div class="track-card card-scene" data-search="05 Long Echoing Ultimate Ringtone Ring 電話鈴聲 电话铃声 第一幕 宇宙大廳 月 出場 關燈">
+          <div>
+            <div class="track-title" spellcheck="false">05. 《Long Echoing Ultimate Ringtone Ring》</div>
+            <div class="track-artist" spellcheck="false">Sound Effects Library</div>
+            <div class="track-use" spellcheck="false">📌 關燈切電話鈴聲音效 → 小指南：「這位先生，好像有電話找你！」（月登場前奏）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/05_Long_Echoing_Ultimate_Ringtone_Ring.mp3', '《Long Echoing Ultimate Ringtone Ring》', '【第一幕 · 宇宙大廳】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/05_Long_Echoing_Ultimate_Ringtone_Ring.mp3', '《Long Echoing Ultimate Ringtone Ring》', '【第一幕 · 宇宙大廳】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="06 Everything&#x27;s Alright Everythings Alright 去月球 Kan R. Gao Laura Shigihara 第一幕 宇宙大廳 月 孤星 射燈">
+          <div>
+            <div class="track-title" spellcheck="false">06. 《Everything&#x27;s Alright》</div>
+            <div class="track-artist" spellcheck="false">Kan R. Gao / Laura Shigihara</div>
+            <div class="track-use" spellcheck="false">📌 關燈、開簾打月射燈，月出場小卡演繹（「宇宙無限，浪漫不止」）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/06_Everythings_Alright_Kan_R_Gao_Laura_Shigihara.mp3', '《Everything\&#x27;s Alright》', '【第一幕 · 宇宙大廳】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/06_Everythings_Alright_Kan_R_Gao_Laura_Shigihara.mp3', '《Everything\&#x27;s Alright》', '【第一幕 · 宇宙大廳】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="07 Language of Love Karen Souza 第一幕 宇宙大廳 露比 莫斯 小劇場 審訊">
+          <div>
+            <div class="track-title" spellcheck="false">07. 《Language of Love》</div>
+            <div class="track-artist" spellcheck="false">Karen Souza</div>
+            <div class="track-use" spellcheck="false">📌 露比＆莫斯小劇場（「今天先審訊到這裡...」後銜接互動）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/07_Language_of_Love_Karen_Souza.mp3', '《Language of Love》', '【第一幕 · 宇宙大廳】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/07_Language_of_Love_Karen_Souza.mp3', '《Language of Love》', '【第一幕 · 宇宙大廳】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="08 Miri Smillya Timbo Mehrstein 第一幕 宇宙大廳 林尋 黎霧 小劇場 巧克力 出發 色彩宇宙">
+          <div>
+            <div class="track-title" spellcheck="false">08. 《Miri Smillya》</div>
+            <div class="track-artist" spellcheck="false">Timbo Mehrstein Gypsy Jazz Ensemble</div>
+            <div class="track-use" spellcheck="false">📌 林尋＆黎霧小劇場（「吃一塊巧克力吧？」後銜接至集體出發色彩宇宙）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/08_Miri_Smillya_Timbo_Mehrstein.mp3', '《Miri Smillya》', '【第一幕 · 宇宙大廳】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/08_Miri_Smillya_Timbo_Mehrstein.mp3', '《Miri Smillya》', '【第一幕 · 宇宙大廳】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-2">
+      <div class="act-title" spellcheck="false">🎨 【第二幕 · 色彩宇宙】</div>
+      <div class="track-grid">
+        <div class="track-card card-loop" data-search="09 Suave Johannes Linstead 第二幕 色彩宇宙 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">09. 《Suave》</div>
+            <div class="track-artist" spellcheck="false">Johannes Linstead</div>
+            <div class="track-use" spellcheck="false">📌 讀「第二幕：色彩宇宙」期間循環播放（色彩宇宙音頻結束後切入）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/09_Suave_Johannes_Linstead.mp3', '《Suave》', '【第二幕 · 色彩宇宙】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/09_Suave_Johannes_Linstead.mp3', '《Suave》', '【第二幕 · 色彩宇宙】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="10 To Vals Tou Gamou Remastered Eleni Karaindrou 第二幕 色彩宇宙 小指南 色彩攻擊 分享">
+          <div>
+            <div class="track-title" spellcheck="false">10. 《To Vals Tou Gamou (Remastered)》</div>
+            <div class="track-artist" spellcheck="false">Eleni Karaindrou</div>
+            <div class="track-use" spellcheck="false">📌 全員讀本畢，小指南出場引導色彩故事分享與色彩攻擊互動</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/10_To_Vals_Tou_Gamou_Eleni_Karaindrou.mp3', '《To Vals Tou Gamou (Remastered)》', '【第二幕 · 色彩宇宙】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/10_To_Vals_Tou_Gamou_Eleni_Karaindrou.mp3', '《To Vals Tou Gamou (Remastered)》', '【第二幕 · 色彩宇宙】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-3">
+      <div class="act-title" spellcheck="false">💫 【第三幕 · 記憶碎片】</div>
+      <div class="track-grid">
+        <div class="track-card card-loop" data-search="11 漿果 浆果 TINY7 第三幕 記憶碎片 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">11. 《漿果》</div>
+            <div class="track-artist" spellcheck="false">TINY7</div>
+            <div class="track-use" spellcheck="false">📌 讀「第三幕：記憶碎片」期間循環播放（私聊與道具準備期間維持）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/11_漿果_TINY7.mp3', '《漿果》', '【第三幕 · 記憶碎片】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/11_漿果_TINY7.mp3', '《漿果》', '【第三幕 · 記憶碎片】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="12 再談記憶 再谈记忆 盤尼西林 盘尼西林 第三幕 記憶碎片 小指南 分享">
+          <div>
+            <div class="track-title" spellcheck="false">12. 《再談記憶》</div>
+            <div class="track-artist" spellcheck="false">盤尼西林</div>
+            <div class="track-use" spellcheck="false">📌 全員讀本畢，小指南出場帶領記憶碎片情感分享環節</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/12_再談記憶_盤尼西林.mp3', '《再談記憶》', '【第三幕 · 記憶碎片】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/12_再談記憶_盤尼西林.mp3', '《再談記憶》', '【第三幕 · 記憶碎片】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="13 絨絨 绒绒 魏詩瑩 魏诗莹 第三幕 記憶碎片 小指南 獨白 按鈕">
+          <div>
+            <div class="track-title" spellcheck="false">13. 《絨絨》</div>
+            <div class="track-artist" spellcheck="false">魏詩瑩</div>
+            <div class="track-use" spellcheck="false">📌 分享結束後小指南感性獨白與按按鈕互動（「不要小瞧我們之間的……」 ）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/13_絨絨_魏詩瑩.mp3', '《絨絨》', '【第三幕 · 記憶碎片】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/13_絨絨_魏詩瑩.mp3', '《絨絨》', '【第三幕 · 記憶碎片】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="14 Cupid Twin Version FIFTY FIFTY 第三幕 記憶碎片 莫斯 露比 表白 告白 響指 白光 椅子">
+          <div>
+            <div class="track-title" spellcheck="false">14. 《Cupid (Twin Version)》</div>
+            <div class="track-artist" spellcheck="false">FIFTY FIFTY</div>
+            <div class="track-use" spellcheck="false">📌 莫斯打響指告白演繹！關燈開幕打白光，白光下放一把椅子</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/14_Cupid_FIFTY_FIFTY.mp3', '《Cupid (Twin Version)》', '【第三幕 · 記憶碎片】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/14_Cupid_FIFTY_FIFTY.mp3', '《Cupid (Twin Version)》', '【第三幕 · 記憶碎片】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-4">
+      <div class="act-title" spellcheck="false">🦊 【第四幕 · 妖怪宇宙（白貓 → 黑貓）】</div>
+      <div class="track-grid">
+        <div class="track-card card-loop" data-search="15 一起躲雨 時空儲蓄罐 时空储蓄罐 第四幕 妖怪宇宙 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">15. 《一起躲雨》</div>
+            <div class="track-artist" spellcheck="false">時空儲蓄罐</div>
+            <div class="track-use" spellcheck="false">📌 讀「第四幕：妖怪宇宙」期間循環播放（妖怪宇宙音頻結束後切入）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/15_一起躲雨_時空儲蓄罐.mp3', '《一起躲雨》', '【第四幕 · 妖怪宇宙（白貓 → 黑貓）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/15_一起躲雨_時空儲蓄罐.mp3', '《一起躲雨》', '【第四幕 · 妖怪宇宙（白貓 → 黑貓）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="16 いとはかなし Itohakanashi 浮生若夢 世事無常 吉森信 第四幕 妖怪宇宙 白貓 白猫 拼字 結局">
+          <div>
+            <div class="track-title" spellcheck="false">16. 《いとはかなし（浮生若夢，世事無常）》</div>
+            <div class="track-artist" spellcheck="false">吉森信</div>
+            <div class="track-use" spellcheck="false">📌 全員讀本畢，白貓披白披風持小燈出場，引導拼字結局與發通訊器線索</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/16_いとはかなし_吉森信.mp3', '《いとはかなし（浮生若夢，世事無常）》', '【第四幕 · 妖怪宇宙（白貓 → 黑貓）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/16_いとはかなし_吉森信.mp3', '《いとはかなし（浮生若夢，世事無常）》', '【第四幕 · 妖怪宇宙（白貓 → 黑貓）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-cat" data-search="17 きくり 菊理 Kikuri 水谷広実 第四幕 妖怪宇宙 黑貓 黑猫 紅光 紫光燈 病嬌 反轉結局">
+          <div>
+            <div class="track-title" spellcheck="false">17. 《きくり（菊理）》</div>
+            <div class="track-artist" spellcheck="false">水谷広実</div>
+            <div class="track-use" spellcheck="false">📌 白貓換裝黑貓！切紅光開幕出場，病嬌笑聲揭露反轉結局與發紫光燈</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/17_きくり_水谷広実.mp3', '《きくり（菊理）》', '【第四幕 · 妖怪宇宙（白貓 → 黑貓）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/17_きくり_水谷広実.mp3', '《きくり（菊理）》', '【第四幕 · 妖怪宇宙（白貓 → 黑貓）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-5">
+      <div class="act-title" spellcheck="false">🖤 【第五幕 · 至暗時刻（黑貓 → 小指南）】</div>
+      <div class="track-grid">
+        <div class="track-card card-cat" data-search="18 Downfall Brian Cheng 第五幕 至暗時刻 主房 林尋 露比 月 紅光 黑貓 黑猫 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">18. 《Downfall》</div>
+            <div class="track-artist" spellcheck="false">Brian Cheng</div>
+            <div class="track-use" spellcheck="false">📌 主房（林尋／露比／月）紅光讀「第五幕：至暗時刻」循環；讀本畢黑貓出場</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/18_Downfall_Brian_Cheng.mp3', '《Downfall》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/18_Downfall_Brian_Cheng.mp3', '《Downfall》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-loop" data-search="19 도망가자 Run With Me 鮮于貞娥 鲜于贞娥 第五幕 至暗時刻 副房 單獨房間 分房 孤星 莫斯 黎霧 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">19. 《도망가자 (Run With Me)》</div>
+            <div class="track-artist" spellcheck="false">鮮于貞娥</div>
+            <div class="track-use" spellcheck="false">📌 副房（孤星／莫斯／黎霧）昏暗燈光／蠟燭分房讀第五幕專用（循環播放）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/19_도망가자_Run_With_Me_鮮于貞娥.mp3', '《도망가자 (Run With Me)》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/19_도망가자_Run_With_Me_鮮于貞娥.mp3', '《도망가자 (Run With Me)》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-cat" data-search="20 It Takes a Lot to Know a Man Damien Rice 第五幕 至暗時刻 黑貓 林尋 黎霧 完美人類芯片 結局卡">
+          <div>
+            <div class="track-title" spellcheck="false">20. 《It Takes a Lot to Know a Man》</div>
+            <div class="track-artist" spellcheck="false">Damien Rice</div>
+            <div class="track-use" spellcheck="false">📌 黑貓點名林尋＆黎霧線：審判「完美人類芯片」並發放妖怪宇宙結局卡</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/20_It_Takes_a_Lot_to_Know_a_Man_Damien_Rice.mp3', '《It Takes a Lot to Know a Man》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/20_It_Takes_a_Lot_to_Know_a_Man_Damien_Rice.mp3', '《It Takes a Lot to Know a Man》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-cat" data-search="21 Shape Of My Heart Sting 第五幕 至暗時刻 黑貓 月 孤星 結局卡">
+          <div>
+            <div class="track-title" spellcheck="false">21. 《Shape Of My Heart》</div>
+            <div class="track-artist" spellcheck="false">Sting</div>
+            <div class="track-use" spellcheck="false">📌 黑貓點名月＆孤星線：揭露退役真相與發放對應結局卡</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/21_Shape_Of_My_Heart_Sting.mp3', '《Shape Of My Heart》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/21_Shape_Of_My_Heart_Sting.mp3', '《Shape Of My Heart》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-cat" data-search="22 Ego COCONA 第五幕 至暗時刻 黑貓 露比 莫斯 結局卡 小指南">
+          <div>
+            <div class="track-title" spellcheck="false">22. 《Ego》</div>
+            <div class="track-artist" spellcheck="false">COCONA</div>
+            <div class="track-use" spellcheck="false">📌 黑貓點名露比＆莫斯線：揭露時間管理大師並發放對應結局卡，隨後切回小指南</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/22_Ego_COCONA.mp3', '《Ego》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/22_Ego_COCONA.mp3', '《Ego》', '【第五幕 · 至暗時刻（黑貓 → 小指南）】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-6">
+      <div class="act-title" spellcheck="false">⏳ 【第六幕 · 時光之書】</div>
+      <div class="track-grid">
+        <div class="track-card card-loop" data-search="23 宇宙盡頭的碎片 宇宙尽头的碎片 知宴 第六幕 時光之書 前半 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">23. 《宇宙盡頭的碎片》（前半讀本）</div>
+            <div class="track-artist" spellcheck="false">知宴</div>
+            <div class="track-use" spellcheck="false">📌 讀「第六幕：時光之書」前半段期間循環播放（時光宇宙音頻結束後切入）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/23_宇宙盡頭的碎片_知宴.mp3', '《宇宙盡頭的碎片》（前半讀本）', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/23_宇宙盡頭的碎片_知宴.mp3', '《宇宙盡頭的碎片》（前半讀本）', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-loop" data-search="24 도망가자 Run With Me 鮮于貞娥 鲜于贞娥 第六幕 時光之書 時光之門 後半 讀本">
+          <div>
+            <div class="track-title" spellcheck="false">24. 《도망가자 (Run With Me)》（時光之門後半讀本）</div>
+            <div class="track-artist" spellcheck="false">鮮于貞娥</div>
+            <div class="track-use" spellcheck="false">📌 【時光之門】結束後，房間內切換此曲供玩家閱讀第六幕後半段文本</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/19_도망가자_Run_With_Me_鮮于貞娥.mp3', '《도망가자 (Run With Me)》（時光之門後半讀本）', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/19_도망가자_Run_With_Me_鮮于貞娥.mp3', '《도망가자 (Run With Me)》（時光之門後半讀本）', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-scene" data-search="25 宇宙盡頭的碎片 宇宙尽头的碎片 知宴 第六幕 時光之書 QA 小指南 幕後">
+          <div>
+            <div class="track-title" spellcheck="false">25. 《宇宙盡頭的碎片》（讀本畢 QA）</div>
+            <div class="track-artist" spellcheck="false">知宴</div>
+            <div class="track-use" spellcheck="false">📌 第六幕全員讀本完畢，切回此曲，小指南於幕後開始 QA 與引言</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/23_宇宙盡頭的碎片_知宴.mp3', '《宇宙盡頭的碎片》（讀本畢 QA）', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/23_宇宙盡頭的碎片_知宴.mp3', '《宇宙盡頭的碎片》（讀本畢 QA）', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="26 Moon River Audrey Hepburn 第六幕 時光之書 林尋 黎霧 演繹 射燈 藍光 噴雪">
+          <div>
+            <div class="track-title" spellcheck="false">26. 《Moon River》</div>
+            <div class="track-artist" spellcheck="false">Audrey Hepburn</div>
+            <div class="track-use" spellcheck="false">📌 林尋＆黎霧上臺演繹前段（開射燈＋藍色水波紋氛圍燈，準備噴雪開簾）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/24_Moon_River_Audrey_Hepburn.mp3', '《Moon River》', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/24_Moon_River_Audrey_Hepburn.mp3', '《Moon River》', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="27 阿拉斯加海灣 阿拉斯加海湾 藍心羽 蓝心羽 第六幕 時光之書 林尋 黎霧 巧克力 噴雪花 高光">
+          <div>
+            <div class="track-title" spellcheck="false">27. 《阿拉斯加海灣》</div>
+            <div class="track-artist" spellcheck="false">藍心羽</div>
+            <div class="track-use" spellcheck="false">📌 林尋吃下巧克力後切歌！聽到「我要為你下一場雪」時噴雪花</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/25_阿拉斯加海灣_藍心羽.mp3', '《阿拉斯加海灣》', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/25_阿拉斯加海灣_藍心羽.mp3', '《阿拉斯加海灣》', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="28 關鍵詞 关键词 林俊傑 林俊杰 第六幕 時光之書 莫斯 露比 演繹 橘黃 禮花筒">
+          <div>
+            <div class="track-title" spellcheck="false">28. 《關鍵詞》</div>
+            <div class="track-artist" spellcheck="false">林俊傑</div>
+            <div class="track-use" spellcheck="false">📌 莫斯＆露比上臺演繹（橘黃氛圍燈，聽到「如果說這一片紙片...」開禮花筒）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/26_關鍵詞_林俊杰.mp3', '《關鍵詞》', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/26_關鍵詞_林俊杰.mp3', '《關鍵詞》', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="29 唯一 告五人 第六幕 時光之書 孤星 月 演繹 月球燈 粉光 玫瑰花">
+          <div>
+            <div class="track-title" spellcheck="false">29. 《唯一》</div>
+            <div class="track-artist" spellcheck="false">告五人</div>
+            <div class="track-use" spellcheck="false">📌 孤星＆月上臺演繹（月球燈＋粉色水波紋氛圍燈，玻璃罩玫瑰花）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/27_唯一_告五人.mp3', '《唯一》', '【第六幕 · 時光之書】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/27_唯一_告五人.mp3', '《唯一》', '【第六幕 · 時光之書】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="act-group" data-act="act-7">
+      <div class="act-title" spellcheck="false">🌟 【第七幕 · 小指南告別與尾聲】</div>
+      <div class="track-grid">
+        <div class="track-card card-loop" data-search="30 懸日 悬日 田馥甄 Hebe 第七幕 小指南告別 讀本 循環">
+          <div>
+            <div class="track-title" spellcheck="false">30. 《懸日》</div>
+            <div class="track-artist" spellcheck="false">田馥甄</div>
+            <div class="track-use" spellcheck="false">📌 提示玩家閱讀「第七幕：小指南告別」期間循環播放</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/28_懸日_田馥甄.mp3', '《懸日》', '【第七幕 · 小指南告別與尾聲】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/28_懸日_田馥甄.mp3', '《懸日》', '【第七幕 · 小指南告別與尾聲】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="31 刻在我心底的名字 圓號版 圆号版 Julian Zheng 第七幕 小指南告別 演繹 射燈 離別獨白">
+          <div>
+            <div class="track-title" spellcheck="false">31. 《刻在我心底的名字（圓號版）》</div>
+            <div class="track-artist" spellcheck="false">Julian Zheng</div>
+            <div class="track-use" spellcheck="false">📌 告別演繹開舞臺射燈／面光，小指南離別獨白 → 說完「開心地笑」後音樂暫停</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/29_刻在我心底的名字_圓號版.mp3', '《刻在我心底的名字（圓號版）》', '【第七幕 · 小指南告別與尾聲】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/29_刻在我心底的名字_圓號版.mp3', '《刻在我心底的名字（圓號版）》', '【第七幕 · 小指南告別與尾聲】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="32 夜航星 Night Voyager 蔡明希 不才 第七幕 小指南告別 倒計時 自動銷毀 按鈕 關燈">
+          <div>
+            <div class="track-title" spellcheck="false">32. 《夜航星 (Night Voyager)》</div>
+            <div class="track-artist" spellcheck="false">蔡明希（不才）</div>
+            <div class="track-use" spellcheck="false">📌 畫外音「十秒後進入自動銷毀程序」切入！十秒倒數按按鈕 → 關燈維持 30 秒</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/30_夜航星_蔡明希.mp3', '《夜航星 (Night Voyager)》', '【第七幕 · 小指南告別與尾聲】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/30_夜航星_蔡明希.mp3', '《夜航星 (Night Voyager)》', '【第七幕 · 小指南告別與尾聲】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="33 生活倒影 蘇運瑩 苏运莹 第七幕 尾聲 離別信 拜拜">
+          <div>
+            <div class="track-title" spellcheck="false">33. 《生活倒影》</div>
+            <div class="track-artist" spellcheck="false">蘇運瑩</div>
+            <div class="track-use" spellcheck="false">📌 開啟「尾聲：小指南的離別信」播放約 30 秒，引導玩家看信並點「拜拜」</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/31_生活倒影_蘇運瑩.mp3', '《生活倒影》', '【第七幕 · 小指南告別與尾聲】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/31_生活倒影_蘇運瑩.mp3', '《生活倒影》', '【第七幕 · 小指南告別與尾聲】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+        <div class="track-card card-climax" data-search="34 第一萬零一次告白 第一万零一次告白 夏日入侵企劃 夏日入侵企画 第七幕 尾聲 謝幕 殺青">
+          <div>
+            <div class="track-title" spellcheck="false">34. 《第一萬零一次告白》</div>
+            <div class="track-artist" spellcheck="false">夏日入侵企劃</div>
+            <div class="track-use" spellcheck="false">📌 尾聲閱讀結束、全劇殺青大合唱／謝幕（「至此，《宇宙浪漫指南》到此結束」）</div>
+          </div>
+          <div class="track-actions">
+            <button class="btn-play" onclick="playAudio('宇宙浪漫指南BGM/32_第一萬零一次告白_夏日入侵企劃.mp3', '《第一萬零一次告白》', '【第七幕 · 小指南告別與尾聲】', this)">▶ 播放</button>
+            <button class="btn-loop" onclick="playAudioWithLoop('宇宙浪漫指南BGM/32_第一萬零一次告白_夏日入侵企劃.mp3', '《第一萬零一次告白》', '【第七幕 · 小指南告別與尾聲】', this)">🔁 循環</button>
+            <button class="btn-next" onclick="playNext()">⏭ 下一首</button>
+            <button class="btn-fade" onclick="fadeOutAudio(3, true)">⏳ 淡出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- SINGLE UNIFIED FIXED MASTER PLAYER BAR -->
   <div id="master-player-bar">
     <div class="player-left">
@@ -2863,6 +3504,22 @@
       activeView.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    function filterCosmosAct(actKey, clickedBtn) {
+      const view = document.getElementById('view-hub-cosmos');
+      if (!view) return;
+      if (clickedBtn) {
+        view.querySelectorAll('.view-switcher .tab-btn').forEach(b => {
+          b.classList.toggle('active', b === clickedBtn);
+        });
+      }
+      const searchEl = view.querySelector('#search-input');
+      if (searchEl && searchEl.value) searchEl.value = '';
+      view.querySelectorAll('.track-card').forEach(c => { c.style.display = 'flex'; });
+      view.querySelectorAll('.act-group').forEach(g => {
+        g.style.display = (actKey === 'all' || g.dataset.act === actKey) ? 'block' : 'none';
+      });
+    }
+
     function openMasterTab(tabName) {
       // 隱藏所有 portal-view，並只顯示目標 view
       const allPortalViews = Array.from(document.querySelectorAll('.portal-view'));
@@ -2888,6 +3545,8 @@
         document.body.className = 'theme-zhuogui';
       } else if (tabName === 'xiang') {
         document.body.className = 'theme-xiang';
+      } else if (tabName === 'cosmos') {
+        document.body.className = 'theme-cosmos';
       } else {
         document.body.className = 'theme-zhuogui';
       }
@@ -3006,10 +3665,11 @@
       const cards = getVisibleTrackCards();
       if (cards.length === 0) return;
 
-      // 用 src 字串比對：跨 tab 時同一首歌是不同 DOM 元素，但 src 一致
-      let idxInCards = activeSrc
-        ? cards.findIndex(c => getCardSrc(c) === activeSrc)
-        : cards.indexOf(activeCard);
+      // 優先比對當前卡片本身，確保重複曲目跨幕時能正確順播下一首；跨 tab 時再以 src 比對
+      let idxInCards = cards.indexOf(activeCard);
+      if (idxInCards === -1 && activeSrc) {
+        idxInCards = cards.findIndex(c => getCardSrc(c) === activeSrc);
+      }
 
       let nextIndex = idxInCards + 1;
       if (nextIndex >= cards.length) nextIndex = 0;
@@ -3026,10 +3686,11 @@
       const cards = getVisibleTrackCards();
       if (cards.length === 0) return;
 
-      // 用 src 字串比對：跨 tab 時同一首歌是不同 DOM 元素，但 src 一致
-      let idxInCards = activeSrc
-        ? cards.findIndex(c => getCardSrc(c) === activeSrc)
-        : cards.indexOf(activeCard);
+      // 優先比對當前卡片本身，確保重複曲目跨幕時能正確順播上一首；跨 tab 時再以 src 比對
+      let idxInCards = cards.indexOf(activeCard);
+      if (idxInCards === -1 && activeSrc) {
+        idxInCards = cards.findIndex(c => getCardSrc(c) === activeSrc);
+      }
 
       let prevIndex = idxInCards - 1;
       if (prevIndex < 0) prevIndex = cards.length - 1;
@@ -3137,9 +3798,18 @@
 
     function filterTracks(val) {
       const inputEl = document.querySelector('.portal-view.active #search-input') || document.getElementById('search-input');
-      let q = (val || (inputEl ? inputEl.value : '')).toLowerCase().trim();
+      let q = (val !== undefined ? val : (inputEl ? inputEl.value : '')).toLowerCase().trim();
       const activeView = document.querySelector('.portal-view.active');
       if (!activeView) return;
+      if (activeView.id === 'view-hub-cosmos' && q === '') {
+        const activeTab = activeView.querySelector('.view-switcher .tab-btn.active');
+        const actKey = activeTab ? activeTab.dataset.act : 'all';
+        activeView.querySelectorAll('.track-card').forEach(card => { card.style.display = 'flex'; });
+        activeView.querySelectorAll('.act-group').forEach(g => {
+          g.style.display = (actKey === 'all' || g.dataset.act === actKey) ? 'block' : 'none';
+        });
+        return;
+      }
       activeView.querySelectorAll('.track-card').forEach(card => {
         let dataSearch = (card.getAttribute('data-search') || '').toLowerCase();
         let cardText = card.innerText.toLowerCase();
@@ -3149,6 +3819,12 @@
           card.style.display = 'none';
         }
       });
+      if (activeView.id === 'view-hub-cosmos') {
+        activeView.querySelectorAll('.act-group').forEach(g => {
+          const hasVisible = Array.from(g.querySelectorAll('.track-card')).some(c => c.style.display !== 'none');
+          g.style.display = hasVisible ? 'block' : 'none';
+        });
+      }
     }
 
     document.addEventListener('keydown', (e) => {
