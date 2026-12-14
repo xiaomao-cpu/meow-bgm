@@ -1131,7 +1131,9 @@
     </button>
   </div>
 
-  <div class="track-grid" id="track-grid">
+  <div class="act-group" data-act="第一幕">
+    <div class="act-title" spellcheck="false">【第一幕】</div>
+    <div class="track-grid">
     <div class="track-card type-reading" data-search="the parson’s farewell 第一幕 讀本&amp;互動 第一幕開場讀本與角色初步互動配樂，營造古樸與神秘氛圍。">
       <div>
         <div class="track-header">
@@ -1151,6 +1153,12 @@
         </button>
       </div>
     </div>
+    </div>
+  </div>
+
+  <div class="act-group" data-act="第二幕">
+    <div class="act-title" spellcheck="false">【第二幕】</div>
+    <div class="track-grid">
     <div class="track-card type-reading" data-search="sneaky snitch (偷感絕佳純音樂) 第二幕 讀本&amp;互動 第二幕讀本與角色深入互動背景音樂，經典躡手躡腳、偷感極重、滑稽搞笑氛圍。">
       <div>
         <div class="track-header">
@@ -1284,6 +1292,12 @@
         </button>
       </div>
     </div>
+    </div>
+  </div>
+
+  <div class="act-group" data-act="副官出場">
+    <div class="act-title" spellcheck="false">【副官出場 / 特殊角色】</div>
+    <div class="track-grid">
     <div class="track-card type-character" data-search="名探偵コナン「少年探偵団のテーマ」 (flute cover) 副官出場 / 特殊角色 副官登場專用音樂！少年偵探團長笛演繹版，風格輕快俏皮。">
       <div>
         <div class="track-header">
@@ -1303,12 +1317,18 @@
         </button>
       </div>
     </div>
+    </div>
+  </div>
+
+  <div class="act-group" data-act="第三幕">
+    <div class="act-title" spellcheck="false">【第三幕】</div>
+    <div class="track-grid">
     <div class="track-card type-reading" data-search="kikuchiyo\'s mambo (seven samurai) 第三幕 讀本&amp;互動 第三幕讀本與角色深度互動背景音樂，節奏明快。">
       <div>
         <div class="track-header">
           <span class="track-scene-tag">第三幕 讀本&amp;互動</span>
         </div>
-        <div class="track-title">Kikuchiyo\'s Mambo (Seven Samurai)</div>
+        <div class="track-title">Kikuchiyo's Mambo (Seven Samurai)</div>
       </div>
       <div class="track-actions">
         <button class="btn-play" onclick="playAudio('捉鬼BGM/第三幕讀本&amp;互動 _ Kanbei &amp; Katsushiro - Kikuchiyo\'s Mambo (from Seven Samurai).mp3', 'Kikuchiyo\'s Mambo (Seven Samurai)', '第三幕 讀本&amp;互動', this)">
@@ -1322,6 +1342,12 @@
         </button>
       </div>
     </div>
+    </div>
+  </div>
+
+  <div class="act-group" data-act="覆盤環節">
+    <div class="act-title" spellcheck="false">【覆盤環節】</div>
+    <div class="track-grid">
     <div class="track-card type-funny" data-search="逆光（搞笑配樂版） 歡樂 / 搞笑高光 反轉場面、搞笑抓包或意想不到的反差劇情專用高光音軌。">
       <div>
         <div class="track-header">
@@ -1341,7 +1367,8 @@
         </button>
       </div>
     </div>
-</div>
+    </div>
+  </div>
   </div>
 
   <!-- TAB 3: 《向生而死》 View (Gothic Crimson Red Theme) -->
@@ -3758,12 +3785,10 @@
         }
       });
 
-      if (activeView.id === 'view-hub-cosmos') {
-        activeView.querySelectorAll('.act-group').forEach(g => {
-          const hasVisible = Array.from(g.querySelectorAll('.track-card')).some(c => c.style.display !== 'none');
-          g.style.display = hasVisible ? 'block' : 'none';
-        });
-      }
+      activeView.querySelectorAll('.act-group').forEach(g => {
+        const hasVisible = Array.from(g.querySelectorAll('.track-card')).some(c => c.style.display !== 'none');
+        g.style.display = hasVisible ? 'block' : 'none';
+      });
       updateNextTrackPreview();
     }
 
