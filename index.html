@@ -3463,7 +3463,7 @@
     let currentTrackIndex = -1;
     let activeCard = null;
     let activeSrc = null;
-    let isLoop = false;
+    let isLoop = true;
     let isSeeking = false;
     let isMuted = false;
     let savedVolume = 0.85;
@@ -3912,8 +3912,9 @@
     }
 
     playerPool.forEach(bindMasterPlayerEvents);
+    setLoop(true);
 
-    function playAudio(src, title, act, element, startTime = 0, loopMode = false) {
+    function playAudio(src, title, act, element, startTime = 0, loopMode = true) {
       if (fadeTimer) {
         clearInterval(fadeTimer);
         fadeTimer = null;
