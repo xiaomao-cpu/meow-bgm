@@ -3547,13 +3547,17 @@
   </div>
 
   <script>
-    let masterPlayer = new Audio();
+    const AUDIO_CACHE_BUST = '20261218';
+    const playerPool = [new Audio(), new Audio()];
+    playerPool.forEach(p => { p.preload = 'auto'; });
+    let activePoolIdx = 0;
+    let masterPlayer = playerPool[activePoolIdx];
     const SWITCH_FADE_OUT_MS = 1500;
     const SWITCH_FADE_IN_MS = 1200;
     let fadeTimer = null;
     let masterFadeInTimer = null;
     let masterFadeFactor = 1;
-    const outgoingFades = new Set();
+    const outgoingFades = new Map();
     let currentTrackIndex = -1;
     let activeCard = null;
     let activeSrc = null;
@@ -3783,36 +3787,78 @@
       return isNaN(v) ? 0.85 : Math.min(1, Math.max(0, v));
     }
 
+    function buildAudioUrl(src, forceRefresh = false) {
+      const qIdx = src.indexOf('?');
+      const rawPath = qIdx >= 0 ? src.slice(0, qIdx) : src;
+      const rawQuery = qIdx >= 0 ? src.slice(qIdx + 1) : '';
+      let base = rawPath;
+      try {
+        if (!/^https?:\/\//i.test(rawPath)) {
+          base = rawPath.split('/').map(part => encodeURIComponent(part)).join('/');
+        } else {
+          base = encodeURI(rawPath);
+        }
+      } catch (e) {
+        base = encodeURI(rawPath);
+      }
+      const params = [];
+      if (rawQuery) params.push(rawQuery);
+      params.push('v=' + AUDIO_CACHE_BUST);
+      if (forceRefresh) params.push('r=' + Date.now());
+      return base + '?' + params.join('&');
+    }
+
+    function cancelOutgoingFade(audioObj) {
+      if (!audioObj) return;
+      const timer = outgoingFades.get(audioObj);
+      if (timer) {
+        clearInterval(timer);
+        outgoingFades.delete(audioObj);
+      }
+    }
+
     function fadeOutDetachedAudio(audioObj, durationMs) {
       if (!audioObj) return;
+      cancelOutgoingFade(audioObj);
       try { audioObj.loop = false; } catch (e) {}
       const startVol = typeof audioObj.volume === 'number' ? audioObj.volume : 0;
       if (startVol <= 0.005 || audioObj.paused) {
         try {
           audioObj.pause();
-          audioObj.src = '';
+          audioObj.removeAttribute('src');
+          audioObj.load();
         } catch (e) {}
         return;
       }
-      const entry = { audio: audioObj, timer: null };
-      outgoingFades.add(entry);
-      const stepMs = 40;
-      const totalSteps = Math.max(1, Math.round(durationMs / stepMs));
-      let step = 0;
-      entry.timer = setInterval(() => {
-        step++;
-        const progress = Math.min(1, step / totalSteps);
+      // On iOS/Safari, audio.volume is read-only (always 1); avoid overlapping at full volume
+      try {
+        const probeVol = Math.max(0, startVol - 0.01);
+        audioObj.volume = probeVol;
+        if (Math.abs(audioObj.volume - probeVol) > 0.005) {
+          audioObj.pause();
+          audioObj.removeAttribute('src');
+          audioObj.load();
+          return;
+        }
+      } catch (e) {}
+
+      const startTime = performance.now();
+      const timer = setInterval(() => {
+        const elapsed = performance.now() - startTime;
+        const progress = Math.min(1, elapsed / Math.max(1, durationMs));
         const factor = 1 - progress;
         try { audioObj.volume = Math.max(0, startVol * factor * factor); } catch (e) {}
         if (progress >= 1 || audioObj.paused) {
-          clearInterval(entry.timer);
-          outgoingFades.delete(entry);
+          clearInterval(timer);
+          outgoingFades.delete(audioObj);
           try {
             audioObj.pause();
-            audioObj.src = '';
+            audioObj.removeAttribute('src');
+            audioObj.load();
           } catch (e) {}
         }
-      }, stepMs);
+      }, 40);
+      outgoingFades.set(audioObj, timer);
     }
 
     function fadeInMasterPlayer(player, durationMs) {
@@ -3820,28 +3866,33 @@
         clearInterval(masterFadeInTimer);
         masterFadeInTimer = null;
       }
-      masterFadeFactor = 0;
-      player.volume = 0;
-      const stepMs = 40;
-      const totalSteps = Math.max(1, Math.round(durationMs / stepMs));
-      let step = 0;
+      masterFadeFactor = 0.05;
+      try { player.volume = Math.min(1, Math.max(0, getTargetVolume() * masterFadeFactor)); } catch (e) {}
+      const startTime = performance.now();
       masterFadeInTimer = setInterval(() => {
-        if (player !== masterPlayer || player.paused) {
+        if (player !== masterPlayer) {
           clearInterval(masterFadeInTimer);
           masterFadeInTimer = null;
           return;
         }
-        step++;
-        const progress = Math.min(1, step / totalSteps);
-        masterFadeFactor = 1 - Math.pow(1 - progress, 2);
-        player.volume = Math.min(1, Math.max(0, getTargetVolume() * masterFadeFactor));
+        if (player.paused) {
+          clearInterval(masterFadeInTimer);
+          masterFadeInTimer = null;
+          masterFadeFactor = 1;
+          try { player.volume = getTargetVolume(); } catch (e) {}
+          return;
+        }
+        const elapsed = performance.now() - startTime;
+        const progress = Math.min(1, elapsed / Math.max(1, durationMs));
+        masterFadeFactor = 0.05 + 0.95 * (1 - Math.pow(1 - progress, 2));
+        try { player.volume = Math.min(1, Math.max(0, getTargetVolume() * masterFadeFactor)); } catch (e) {}
         if (progress >= 1) {
           clearInterval(masterFadeInTimer);
           masterFadeInTimer = null;
           masterFadeFactor = 1;
-          player.volume = getTargetVolume();
+          try { player.volume = getTargetVolume(); } catch (e) {}
         }
-      }, stepMs);
+      }, 40);
     }
 
     function bindMasterPlayerEvents(player) {
@@ -3856,15 +3907,39 @@
           document.getElementById('master-time-tot').innerText = formatTime(player.duration);
         }
       });
+      player.addEventListener('playing', () => {
+        if (player !== masterPlayer) return;
+        if (!masterFadeInTimer && masterFadeFactor < 1) {
+          masterFadeFactor = 1;
+          try { player.volume = getTargetVolume(); } catch (e) {}
+        }
+      });
       player.addEventListener('ended', () => {
         if (player !== masterPlayer) return;
         if (!isLoop) {
           playNext();
         }
       });
+      player.addEventListener('error', () => {
+        if (player !== masterPlayer || !player.src || !player._rawSrc) return;
+        if ((player._retryCount || 0) < 1) {
+          player._retryCount = (player._retryCount || 0) + 1;
+          const retryUrl = buildAudioUrl(player._rawSrc, true);
+          player.src = retryUrl;
+          player.load();
+          player.play().catch(err => {
+            if (player !== masterPlayer) return;
+            showPlayerError('音檔載入失敗，請重新點擊播放 | 檔案: ' + player._rawSrc);
+          });
+          return;
+        }
+        masterFadeFactor = 1;
+        try { player.volume = getTargetVolume(); } catch (e) {}
+        showPlayerError('音檔載入失敗，請重新點擊播放 | 檔案: ' + player._rawSrc);
+      });
     }
 
-    bindMasterPlayerEvents(masterPlayer);
+    playerPool.forEach(bindMasterPlayerEvents);
 
     function playAudio(src, title, act, element, startTime = 0, loopMode = false) {
       if (fadeTimer) {
@@ -3876,26 +3951,25 @@
         masterFadeInTimer = null;
       }
 
-      if (masterPlayer && masterPlayer.src && !masterPlayer.paused) {
-        fadeOutDetachedAudio(masterPlayer, SWITCH_FADE_OUT_MS);
-      } else if (masterPlayer) {
-        try { masterPlayer.pause(); } catch (e) {}
-      }
+      const prevPlayer = masterPlayer;
+      const wasPlaying = !!(prevPlayer && prevPlayer.src && !prevPlayer.paused && !prevPlayer.ended);
 
-      const nextPlayer = new Audio();
-      masterPlayer = nextPlayer;
-      bindMasterPlayerEvents(nextPlayer);
-
-      let normalizedSrc = src;
-      try {
-        if (!/^https?:\/\//i.test(src)) {
-          normalizedSrc = src.split('/').map(part => encodeURIComponent(part)).join('/');
-        } else {
-          normalizedSrc = encodeURI(src);
+      let nextPlayer;
+      if (wasPlaying) {
+        activePoolIdx = 1 - activePoolIdx;
+        nextPlayer = playerPool[activePoolIdx];
+        cancelOutgoingFade(nextPlayer);
+        masterPlayer = nextPlayer;
+        fadeOutDetachedAudio(prevPlayer, SWITCH_FADE_OUT_MS);
+      } else {
+        nextPlayer = prevPlayer;
+        cancelOutgoingFade(nextPlayer);
+        if (nextPlayer) {
+          try { nextPlayer.pause(); } catch (e) {}
         }
-      } catch (e) {
-        normalizedSrc = encodeURI(src);
       }
+
+      const normalizedSrc = buildAudioUrl(src, false);
 
       const allCards = Array.from(document.querySelectorAll('.track-card'));
       allCards.forEach(c => c.classList.remove('playing'));
@@ -3928,26 +4002,47 @@
       document.getElementById('master-track-act').innerText = act;
 
       setLoop(loopMode);
-      masterFadeFactor = 0;
+      if (nextPlayer._startTimeHandler) {
+        nextPlayer.removeEventListener('loadedmetadata', nextPlayer._startTimeHandler);
+        nextPlayer._startTimeHandler = null;
+      }
+      nextPlayer._rawSrc = src;
+      nextPlayer._retryCount = 0;
+
+      if (wasPlaying) {
+        masterFadeFactor = 0.05;
+        try { nextPlayer.volume = getTargetVolume() * masterFadeFactor; } catch (e) {}
+      } else {
+        masterFadeFactor = 1;
+        try { nextPlayer.volume = getTargetVolume(); } catch (e) {}
+      }
+
       nextPlayer.src = normalizedSrc;
-      nextPlayer.volume = 0;
       if (startTime > 0) {
-        try { nextPlayer.currentTime = startTime; } catch (e) {}
-        if (typeof nextPlayer.addEventListener === 'function') {
-          nextPlayer.addEventListener('loadedmetadata', () => {
-            if (nextPlayer === masterPlayer && nextPlayer.currentTime < startTime) {
-              try { nextPlayer.currentTime = startTime; } catch (e) {}
-            }
-          }, { once: true });
-        }
+        const onMeta = () => {
+          if (nextPlayer === masterPlayer && nextPlayer.currentTime < startTime) {
+            try { nextPlayer.currentTime = startTime; } catch (e) {}
+          }
+          nextPlayer._startTimeHandler = null;
+        };
+        nextPlayer._startTimeHandler = onMeta;
+        nextPlayer.addEventListener('loadedmetadata', onMeta, { once: true });
       }
 
       nextPlayer.play().then(() => {
         if (nextPlayer !== masterPlayer) return;
         updatePlayStateUI(true);
-        fadeInMasterPlayer(nextPlayer, SWITCH_FADE_IN_MS);
+        if (wasPlaying) {
+          fadeInMasterPlayer(nextPlayer, SWITCH_FADE_IN_MS);
+        } else {
+          masterFadeFactor = 1;
+          try { nextPlayer.volume = getTargetVolume(); } catch (e) {}
+        }
       }).catch(err => {
         if (nextPlayer !== masterPlayer) return;
+        if (err && err.name === 'AbortError') return;
+        masterFadeFactor = 1;
+        try { nextPlayer.volume = getTargetVolume(); } catch (e) {}
         console.error('play() failed for', normalizedSrc, err);
         showPlayerError('播放失敗: ' + (err && err.message ? err.message : err) + ' | 檔案: ' + normalizedSrc);
       });
@@ -4128,10 +4223,15 @@
     }
 
     function setVolume(v) {
+      if (masterFadeInTimer) {
+        clearInterval(masterFadeInTimer);
+        masterFadeInTimer = null;
+      }
+      masterFadeFactor = 1;
       const vol = parseFloat(v) / 100;
       isMuted = vol === 0;
       if (masterMuteBtn) masterMuteBtn.innerText = isMuted ? '靜音' : '音量';
-      masterPlayer.volume = Math.min(1, Math.max(0, vol * masterFadeFactor));
+      masterPlayer.volume = Math.min(1, Math.max(0, vol));
     }
 
     function filterTracks(val) {
