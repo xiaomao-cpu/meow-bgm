@@ -26,6 +26,8 @@
       --youquan-color: #fb8da0;
       --liddell-color: #d8b4fe;
       --merlin-color: #7dd3fc;
+      --master-header-height: 58px;
+      --view-switcher-height: 64px;
       --theme-color: #f6b8d0;
       --theme-soft: rgba(246, 184, 208, 0.16);
       --theme-border: rgba(246, 184, 208, 0.36);
@@ -87,7 +89,7 @@
       line-height: 1.55;
       padding-bottom: 116px;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -484,10 +486,20 @@
 
     /* Act & Sub-View Filter Switcher */
     .view-switcher {
+      position: sticky;
+      top: var(--master-header-height, 58px);
+      z-index: 900;
       display: flex;
       gap: 0.5rem;
-      margin-bottom: 1.25rem;
+      padding: 0.65rem 0.9rem;
+      margin: 0 -0.9rem 1.25rem;
       flex-wrap: wrap;
+      background: rgba(24, 20, 38, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(10, 7, 20, 0.38);
     }
     .tab-btn {
       background: rgba(255, 255, 255, 0.03);
@@ -661,6 +673,7 @@
       justify-content: space-between;
       position: relative;
       overflow: hidden;
+      scroll-margin-top: calc(var(--master-header-height, 58px) + var(--view-switcher-height, 64px) + 16px);
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -1112,6 +1125,16 @@
       .portal-view[id^="view-hub-"]:not(#view-hub-home) {
         padding: 1.2rem 1rem 7.5rem !important;
       }
+      .view-switcher {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        margin: 0 -0.4rem 1rem;
+        padding: 0.5rem 0.6rem;
+      }
+      .view-switcher::-webkit-scrollbar { display: none; }
+      .view-switcher .tab-btn { flex-shrink: 0; white-space: nowrap; }
       .track-grid { grid-template-columns: 1fr; }
       body.layout-compact .track-card {
         flex-direction: column;
@@ -3517,9 +3540,63 @@
       }
     }
 
+    const scrollPositions = {};
+
+    function syncStickyOffsets() {
+      const headerEl = document.querySelector('.master-header');
+      if (headerEl) {
+        const h = Math.ceil(headerEl.getBoundingClientRect().height);
+        if (h > 0) document.documentElement.style.setProperty('--master-header-height', h + 'px');
+      }
+      const activeView = document.querySelector('.portal-view.active');
+      const switcherEl = activeView ? activeView.querySelector('.view-switcher') : null;
+      if (switcherEl) {
+        const sh = Math.ceil(switcherEl.getBoundingClientRect().height);
+        if (sh > 0) document.documentElement.style.setProperty('--view-switcher-height', sh + 'px');
+      }
+    }
+
+    window.addEventListener('resize', syncStickyOffsets);
+    window.addEventListener('load', syncStickyOffsets);
+    if (typeof ResizeObserver === 'function') {
+      const headerEl = document.querySelector('.master-header');
+      if (headerEl) new ResizeObserver(syncStickyOffsets).observe(headerEl);
+    }
+    syncStickyOffsets();
+
+    function getCurrentScrollKey() {
+      const activeView = document.querySelector('.portal-view.active');
+      if (!activeView) return null;
+      if (activeView.id === 'view-hub-xiang') {
+        const activeBtn = activeView.querySelector('.view-switcher .tab-btn.active');
+        return 'xiang:' + (activeBtn && activeBtn.dataset.view ? activeBtn.dataset.view : 'all');
+      }
+      if (activeView.id === 'view-hub-cosmos') {
+        const activeBtn = activeView.querySelector('.view-switcher .tab-btn.active');
+        return 'cosmos:' + (activeBtn && activeBtn.dataset.act ? activeBtn.dataset.act : 'all');
+      }
+      return 'portal:' + activeView.id;
+    }
+
+    function saveCurrentScrollPosition() {
+      const key = getCurrentScrollKey();
+      if (key) scrollPositions[key] = window.scrollY;
+    }
+
+    function restoreScrollPosition(key) {
+      if (key && Object.prototype.hasOwnProperty.call(scrollPositions, key)) {
+        window.scrollTo({ top: scrollPositions[key], behavior: 'instant' });
+      }
+    }
+
     function switchView(mode, clickedBtn) {
       const activeView = document.querySelector('.portal-view.active');
       if (!activeView) return;
+
+      const currentActiveBtn = activeView.querySelector('.view-switcher .tab-btn.active');
+      if (currentActiveBtn && currentActiveBtn.dataset.view === mode) return;
+
+      saveCurrentScrollPosition();
 
       if (!clickedBtn || !clickedBtn.classList.contains('tab-btn')) {
         clickedBtn = activeView.querySelector(`.view-switcher .tab-btn[data-view="${mode}"]`);
@@ -3562,12 +3639,18 @@
       }
 
       updateNextTrackPreview();
-      activeView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      syncStickyOffsets();
+      restoreScrollPosition(getCurrentScrollKey());
     }
 
     function filterCosmosAct(actKey, clickedBtn) {
       const view = document.getElementById('view-hub-cosmos');
       if (!view) return;
+      const currentActiveBtn = view.querySelector('.view-switcher .tab-btn.active');
+      if (currentActiveBtn && currentActiveBtn.dataset.act === actKey) return;
+
+      saveCurrentScrollPosition();
+
       if (clickedBtn) {
         view.querySelectorAll('.view-switcher .tab-btn').forEach(b => {
           b.classList.toggle('active', b === clickedBtn);
@@ -3580,11 +3663,16 @@
         g.style.display = (actKey === 'all' || g.dataset.act === actKey) ? 'block' : 'none';
       });
       updateNextTrackPreview();
+      syncStickyOffsets();
+      restoreScrollPosition(getCurrentScrollKey());
     }
 
     function openMasterTab(tabName) {
       const allPortalViews = Array.from(document.querySelectorAll('.portal-view'));
       const targetView = document.getElementById('view-hub-' + tabName);
+      if (targetView && targetView.classList.contains('active')) return;
+
+      saveCurrentScrollPosition();
 
       allPortalViews.forEach(v => {
         if (v === targetView) {
@@ -3614,7 +3702,8 @@
       const masterBar = document.getElementById('master-player-bar');
       if (masterBar) masterBar.style.display = '';
       updateNextTrackPreview();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      syncStickyOffsets();
+      restoreScrollPosition(getCurrentScrollKey());
     }
 
     function getCardSrc(card) {
